@@ -783,6 +783,157 @@
     .bk-btns{justify-content:flex-start}
   }
 
+  /* ---------- Tablet / desktop LANDSCAPE — staff counter: all 6 tables at once ----------
+     On a wide landscape screen (iPad landscape ~1024px and up) the
+     Supervisor / Owner "Current Tables" screen is a counter display:
+     all six tables in a 3 columns × 2 rows grid, sized to fit the
+     viewport height so the supervisor sees every table — with its
+     Start timer / frame controls / End & Bill button — in one view,
+     with no page scroll needed to reach any of them. The compaction
+     is scoped to body.staff-view (set by setRole) so the customer
+     site keeps its normal roomy layout, and portrait / phone widths
+     keep the stacked layout above untouched. */
+  @media (orientation:landscape) and (min-width:880px){
+    body.staff-view .wrap{max-width:1280px;padding-bottom:18px}
+    /* The counter doesn't need the customer demo banner or the inline
+       customer nav (the hamburger menu still reaches everything) —
+       dropping both buys back two whole rows of vertical space. */
+    body.staff-view .demo-note{display:none}
+    body.staff-view .mainnav{display:none}
+    body.staff-view .topbar-in{padding:9px 16px 8px}
+    body.staff-view .brand-logo{padding:5px 10px}
+    body.staff-view .brand-logo img{height:36px}
+    body.staff-view .brand h1{font-size:24px}
+    body.staff-view .brand p{margin-top:1px;font-size:11px}
+    body.staff-view .ball{width:38px;height:38px}
+    body.staff-view .demo-note-in{padding:5px 16px;font-size:12.5px}
+    body.staff-view .signed-note{margin:8px 0 0;font-size:12.5px}
+    body.staff-view .stats{margin:9px 0 2px;gap:8px}
+    body.staff-view .stat{padding:8px 12px}
+    body.staff-view .stat .k{font-size:10.5px}
+    body.staff-view .stat .v{font-size:19px;margin-top:1px}
+    body.staff-view .stat .s{font-size:11.5px}
+    body.staff-view .tabs{margin:9px 0 8px;gap:6px;flex-wrap:nowrap}
+    body.staff-view .tab{padding:7px 11px;font-size:13.5px;white-space:nowrap;flex:none}
+    body.staff-view .try-hint{display:none}
+    body.staff-view .section-note{font-size:12.5px}
+    /* The six-card counter grid itself */
+    body.staff-view .grid{grid-template-columns:repeat(3,1fr);gap:10px}
+    body.staff-view .card{border-radius:14px}
+    body.staff-view .card-head{padding:6px 12px 4px;gap:8px}
+    body.staff-view .tname{font-size:17px}
+    body.staff-view .ttype{font-size:11px;margin-top:1px}
+    body.staff-view .rate-badge{font-size:13px;flex:none}
+    /* Per-minute is the counter's number; the per-hour line stays on
+       the customer pages and the footer rates line. */
+    body.staff-view .rate-badge small{display:none}
+    body.staff-view .card-head>div:first-child{flex:1 1 auto;min-width:0}
+    body.staff-view .tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    body.staff-view .ttype{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    body.staff-view .status{font-size:10px;padding:3px 8px}
+    body.staff-view .card-body{padding:0 12px 10px;gap:7px}
+    body.staff-view .felt{padding:7px 10px;border-radius:10px}
+    body.staff-view .felt .players{font-size:14.5px}
+    /* The felt's "started … · billed on play time" line and the
+       clock's caption are reference detail — start time, frame
+       breakdown and split all appear on the bill at checkout. The
+       clock, players and running charge are what the counter reads. */
+    body.staff-view .felt .started{display:none}
+    body.staff-view .clockrow{margin-top:3px;gap:8px}
+    body.staff-view .clock{font-size:24px}
+    body.staff-view .clock small{display:none}
+    body.staff-view .runbill{display:flex;align-items:baseline;gap:6px;justify-content:flex-end}
+    body.staff-view .runbill .amt{font-size:20px}
+    body.staff-view .runbill .lab{font-size:10px;white-space:nowrap}
+    body.staff-view .modeseg button{padding:5px 8px;font-size:12.5px}
+    body.staff-view label.flabel{font-size:10.5px;margin-bottom:3px}
+    body.staff-view .pinputs{gap:7px}
+    body.staff-view .pinputs input{padding:7px 9px;font-size:14px;border-radius:9px}
+    body.staff-view .free-note{font-size:11.5px;line-height:1.35;padding:6px 8px}
+    body.staff-view .phone-hint{font-size:11.5px;padding:6px 8px;margin-top:0;line-height:1.4}
+    body.staff-view .btn{padding:8px 10px;font-size:14px;border-radius:10px;line-height:1.2}
+    body.staff-view .bill-strip{padding:4px 10px;min-width:0}
+    body.staff-view .bill-strip .bl{white-space:nowrap}
+    body.staff-view .bill-strip .ba{font-size:17px;flex:none;line-height:1.15}
+    body.staff-view .bill-strip .bd{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    body.staff-view .frames{padding-top:6px}
+    body.staff-view .frames h4{margin-bottom:5px;font-size:10.5px;white-space:nowrap;overflow:hidden}
+    body.staff-view .frames h4 .fhint{display:none}
+    body.staff-view .frame-row{gap:7px}
+    body.staff-view .frame-box{padding:4px 6px;border-radius:10px}
+    body.staff-view .frame-box .fp{font-size:12.5px}
+    body.staff-view .frame-box .fc{font-size:19px;line-height:1.05}
+    /* "frames won" under each score repeats the section heading — gone
+       on the counter display, the big number says it. */
+    body.staff-view .frame-box .fl{display:none}
+    body.staff-view .frame-btns{margin-top:4px}
+    body.staff-view .frame-add{padding:4px 8px;font-size:12.5px}
+    body.staff-view .qty-btn{width:22px;height:22px;font-size:13px}
+    /* The loser-pays split explanation lives on the bill at
+       checkout; on the counter display the scores say enough. */
+    body.staff-view .split-note{display:none}
+    /* Per-frame time chips are reference detail — the bill at
+       checkout lists every frame's play time. */
+    body.staff-view .frame-times{display:none}
+    body.staff-view .pause-banner{padding:8px 10px;margin-top:6px}
+    body.staff-view .pause-banner .pb-t{font-size:13.5px}
+    body.staff-view .pause-banner .pb-s{display:none}
+    body.staff-view .pause-banner .pb-btns{margin-top:6px;gap:6px}
+    body.staff-view .pause-banner .pb-btns .btn{padding:8px 8px;font-size:13.5px}
+    /* While paused, the banner's own Start-next-frame / End & Bill
+       buttons take over, so the card's bottom strip and button step
+       aside — a paused card stays the height of a playing one. */
+    body.staff-view .card-body:has(.pause-banner)>.btn-end{display:none}
+    body.staff-view .card-body:has(.pause-banner)>.bill-strip{display:none}
+    /* The top bar's session chip already names who's signed in. */
+    body.staff-view .signed-note{display:none}
+  }
+  /* Short landscape screens (iPad 1024×768 / 1180×820 class): squeeze
+     the chrome a touch more and drop the two purely explanatory text
+     blocks inside the cards, so even a running table — felt, frames,
+     running total and End & Bill — fits inside its half of the grid.
+     Every control stays on the card; only descriptive copy goes. */
+  @media (orientation:landscape) and (min-width:880px) and (max-height:860px){
+    body.staff-view .topbar-in{padding:6px 16px 5px}
+    body.staff-view .brand-logo img{height:32px}
+    body.staff-view .brand h1{font-size:22px}
+    body.staff-view .demo-note-in{padding:4px 16px;font-size:12px}
+    body.staff-view .stats{margin:5px 0 0}
+    body.staff-view .stat{padding:5px 10px}
+    body.staff-view .stat .v{font-size:17px}
+    body.staff-view .stat .s{display:none}
+    body.staff-view .tabs{margin:5px 0 6px}
+    body.staff-view .tab{padding:5px 12px}
+    body.staff-view .grid{gap:8px}
+    body.staff-view .card-body{gap:5px;padding-bottom:8px}
+    body.staff-view .free-note{display:none}
+    body.staff-view .pause-banner .pb-btns{margin-top:5px}
+  }
+  /* Smallest landscape iPads (768 / 744 CSS px tall): drop the header
+     tagline and take the last few pixels out of the chrome and cards
+     so even six running tables — or one paused mid-frame — still end
+     above the fold. */
+  @media (orientation:landscape) and (min-width:880px) and (max-height:775px){
+    body.staff-view .brand p{display:none}
+    body.staff-view .stat{padding:4px 10px}
+    body.staff-view .stat .v{font-size:16px}
+    body.staff-view .card-head{padding:5px 12px 3px}
+    body.staff-view .felt{padding:6px 10px}
+    body.staff-view .btn{padding:7px 10px}
+    body.staff-view .pause-banner{padding:6px 8px}
+    body.staff-view .pause-banner .pb-btns .btn{padding:6px 6px}
+  }
+  /* iPad mini landscape (744 CSS px tall) — the last squeeze: the
+     stat labels go (the values are self-evident in context) and the
+     clock / frame scores drop a point, so six running tables fit. */
+  @media (orientation:landscape) and (min-width:880px) and (max-height:750px){
+    body.staff-view .stat .k{display:none}
+    body.staff-view .stat{padding:5px 10px}
+    body.staff-view .clock{font-size:22px}
+    body.staff-view .frame-box .fc{font-size:18px}
+    body.staff-view .felt .players{font-size:14px}
+  }
+
   /* ---------- MCSA intro (Royal Flourish) — full-screen, tap to skip ----------
      Hand-drawn "MCSA" in the Royal Flourish hand: thin copperplate strokes,
      sweeping entry arc into the M, peaked A with its crossbar drawn last, a
@@ -1708,6 +1859,10 @@ function placeTables(){
 }
 function setRole(r, keepScroll){
   role = r;
+  /* Lets the landscape CSS switch the counter screens (Supervisor /
+     Admin) into the compact all-six-tables-at-once layout; the
+     customer site is never restyled by it. */
+  document.body.classList.toggle('staff-view', r==='supervisor' || r==='admin');
   document.getElementById('viewCustomer').classList.toggle('hidden', r!=='customer');
   document.getElementById('viewSupervisor').classList.toggle('hidden', r!=='supervisor');
   document.getElementById('viewAdmin').classList.toggle('hidden', r!=='admin');
