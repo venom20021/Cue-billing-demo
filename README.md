@@ -1,4 +1,4 @@
-# Cue Club — Snooker & Pool Billing Demo
+# Q Club — Snooker & Pool Billing Demo
 
 Static demo site for review. Generic branding (no client name).
 
